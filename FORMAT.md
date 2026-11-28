@@ -165,6 +165,8 @@ Decoders must reject the data unless all of the following hold:
 - every field element must be canonical, i.e. less than the modulus of its field;
 - the stream must end exactly at the end of the data.
 
+The `Decoder` of the `starkom-scpf` crate performs all these checks.
+
 ## Non-canonical encodings
 
 SCPF is intentionally non-canonical: a message can have many encodings. Encoders minimize the size
@@ -184,7 +186,7 @@ challenges. The repositories of the encoders specify their layouts:
 
 | Root message                    | Encoder                                                    | Layout                         |
 | ------------------------------- | ---------------------------------------------------------- | ------------------------------ |
-| `starkom.proto.plonk.v11.Proof` | [`Proof::to_scpf`][plonk-proof-to-scpf] in `starkom-plonk` | [`SCPF.md`][plonk-scpf-layout] |
+| `starkom.proto.plonk.v12.Proof` | [`Proof::to_scpf`][plonk-proof-to-scpf] in `starkom-plonk` | [`SCPF.md`][plonk-scpf-layout] |
 
 `Proof::to_scpf` serializes the proof to its protobuf and transcodes the protobuf to SCPF, including
 the DEEP-FRI commitment and proof of `starkom-pcs` that the PLONK proof contains, so its layout

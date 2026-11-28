@@ -1,7 +1,7 @@
 [package]
 name = "starkom-scpf"
-version = "1.0.3"
-description = "The encoder of the Starkom Compact Proof Format (SCPF) for EVM verifiers."
+version = "1.1.0"
+description = "The encoder and decoder of the Starkom Compact Proof Format (SCPF) for EVM verifiers."
 license = "Apache-2.0"
 repository = "https://github.com/libernet-xyz/scpf.git"
 readme = "README.md"
@@ -14,6 +14,7 @@ all-features = true
 crate-type = ["rlib", "cdylib"]
 
 [dependencies]
+anyhow = "1.0.104"
 primitive-types = "0.14.0"
 prost = "0.14.6"
 sha3 = "0.12.0"
