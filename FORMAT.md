@@ -17,10 +17,10 @@ calldata, so it minimizes both the size of the data and the work needed to decod
 - it stores repeated 32-byte words only once.
 
 SCPF intentionally only supports prime fields of about 256 bits, such as [BlueSky][bluesky],
-[Schraderbrau][schraderbrau], and the scalar field of BLS12-381. The EVM is a 256-bit machine and
-does arithmetic in these fields natively with its `ADDMOD` and `MULMOD` instructions, and every
-element fits in one 32-byte word. Proofs over small fields, e.g. KoalaBear and Goldilocks, would
-need extension fields for soundness, and extension field arithmetic would make them much more
+[Schraderbrau][schraderbrau], and the scalar fields of BN254 and BLS12-381. The EVM is a 256-bit
+machine and does arithmetic in these fields natively with its `ADDMOD` and `MULMOD` instructions,
+and every element fits in one 32-byte word. Proofs over small fields, e.g. KoalaBear and Goldilocks,
+would need extension fields for soundness, and extension field arithmetic would make them much more
 expensive to verify.
 
 ## Overview
@@ -184,9 +184,10 @@ the stream in order to the `Encoder` of the `starkom-scpf` crate and omits every
 decoder can derive, e.g. from the protocol parameters, from the circuit, or from the Fiat-Shamir
 challenges. The repositories of the encoders specify their layouts:
 
-| Root message                    | Encoder                                                    | Layout                         |
-| ------------------------------- | ---------------------------------------------------------- | ------------------------------ |
-| `starkom.proto.plonk.v12.Proof` | [`Proof::to_scpf`][plonk-proof-to-scpf] in `starkom-plonk` | [`SCPF.md`][plonk-scpf-layout] |
+| Root message                    | Encoder                                                    | Layout                            |
+| ------------------------------- | ---------------------------------------------------------- | --------------------------------- |
+| `starkom.proto.plonk.v12.Proof` | [`Proof::to_scpf`][plonk-proof-to-scpf] in `starkom-plonk` | [`SCPF.md`][plonk-scpf-layout-12] |
+| `starkom.proto.plonk.v13.Proof` | [`Proof::to_scpf`][plonk-proof-to-scpf] in `starkom-plonk` | [`SCPF.md`][plonk-scpf-layout-13] |
 
 `Proof::to_scpf` serializes the proof to its protobuf and transcodes the protobuf to SCPF, including
 the DEEP-FRI commitment and proof of `starkom-pcs` that the PLONK proof contains, so its layout
@@ -194,6 +195,7 @@ follows the fields of the protobuf messages.
 
 [bluesky]: https://crates.io/crates/starkom-bluesky
 [plonk-proof-to-scpf]: https://docs.rs/starkom-plonk/latest/starkom_plonk/struct.Proof.html#method.to_scpf
-[plonk-scpf-layout]: https://github.com/libernet-xyz/plonk/blob/main/SCPF.md
+[plonk-scpf-layout-12]: https://github.com/libernet-xyz/plonk/blob/f88ff5cacbbef7df5c76dfae6a2416cf72162f62/SCPF.md
+[plonk-scpf-layout-13]: https://github.com/libernet-xyz/plonk/blob/e203c9dafdbf920f54e54261c77f541ec6bf1ba5/SCPF.md
 [schraderbrau]: https://crates.io/crates/starkom-schraderbrau
 [starkom-plonk]: https://crates.io/crates/starkom-plonk

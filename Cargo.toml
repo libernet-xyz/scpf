@@ -1,6 +1,6 @@
 [package]
 name = "starkom-scpf"
-version = "1.1.0"
+version = "1.1.1"
 description = "The encoder and decoder of the Starkom Compact Proof Format (SCPF) for EVM verifiers."
 license = "Apache-2.0"
 repository = "https://github.com/libernet-xyz/scpf.git"
