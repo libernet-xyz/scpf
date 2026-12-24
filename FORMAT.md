@@ -188,6 +188,7 @@ challenges. The repositories of the encoders specify their layouts:
 | ------------------------------- | ---------------------------------------------------------- | --------------------------------- |
 | `starkom.proto.plonk.v12.Proof` | [`Proof::to_scpf`][plonk-proof-to-scpf] in `starkom-plonk` | [`SCPF.md`][plonk-scpf-layout-12] |
 | `starkom.proto.plonk.v13.Proof` | [`Proof::to_scpf`][plonk-proof-to-scpf] in `starkom-plonk` | [`SCPF.md`][plonk-scpf-layout-13] |
+| `starkom.proto.plonk.v14.Proof` | [`Proof::to_scpf`][plonk-proof-to-scpf] in `starkom-plonk` | [`SCPF.md`][plonk-scpf-layout-14] |
 
 `Proof::to_scpf` serializes the proof to its protobuf and transcodes the protobuf to SCPF, including
 the DEEP-FRI commitment and proof of `starkom-pcs` that the PLONK proof contains, so its layout
@@ -197,5 +198,6 @@ follows the fields of the protobuf messages.
 [plonk-proof-to-scpf]: https://docs.rs/starkom-plonk/latest/starkom_plonk/struct.Proof.html#method.to_scpf
 [plonk-scpf-layout-12]: https://github.com/libernet-xyz/plonk/blob/f88ff5cacbbef7df5c76dfae6a2416cf72162f62/SCPF.md
 [plonk-scpf-layout-13]: https://github.com/libernet-xyz/plonk/blob/e203c9dafdbf920f54e54261c77f541ec6bf1ba5/SCPF.md
+[plonk-scpf-layout-14]: https://github.com/libernet-xyz/plonk/blob/d693c77812283c669e9079c97380ea0d86b57d2f/SCPF.md
 [schraderbrau]: https://crates.io/crates/starkom-schraderbrau
 [starkom-plonk]: https://crates.io/crates/starkom-plonk
